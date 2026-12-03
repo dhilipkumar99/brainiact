@@ -10,6 +10,7 @@ import GUI from "./services/gui";
 import Font from "./services/font";
 import ParticleSystem from "./services/particlesSystem";
 import Memories from "./data/memories.json";
+import ScalpelController from "./scalpel/ScalpelController";
 
 class MainBrain extends AbstractApplication {
   constructor() {
@@ -49,6 +50,7 @@ class MainBrain extends AbstractApplication {
     this.plane = new THREE.Mesh(geometry, material);
     this.plane.receiveShadow = true;
     this.plane.position.y = -160;
+    this.plane.visible = false;
     this.plane.rotation.x = -0.5 * Math.PI;
     this.scene.add(this.plane);
   }
@@ -119,7 +121,7 @@ class MainBrain extends AbstractApplication {
       6.5,
       { p: 1000 },
       {
-        p: 380,
+        p: 470,
         ease: Power4.easeInOut,
         onUpdate: () => {
           this.camera.position.z = progress.p;
@@ -130,7 +132,9 @@ class MainBrain extends AbstractApplication {
         onComplete: () => {
           //hide xray
           this.particlesSystem.xRay.material.uniforms.c.value = 1.0;
-          this.startAutoDemo();
+          // Classroom mode: hand over to the virtual scalpel instead of the
+          // original "Amelia" memory-bubble demo (still callable: startAutoDemo()).
+          this.scalpelController.activate();
         }
       }
     );
@@ -201,8 +205,15 @@ class MainBrain extends AbstractApplication {
     this.thinkingAnimation = new ThinkingAnimation(this);
     this.thinkingAnimation.initAnimation();
 
-    // Set Background
-    //this.scene.background = this.loaders.assets.get('sky');
+    this.scalpelController = new ScalpelController(this);
+    window.brainiact = this; // handy for debugging from the console
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "`") {
+        document.body.classList.toggle("bx-dev");
+        const dev = document.body.classList.contains("bx-dev");
+        this.stats.domElement.style.display = dev ? "block" : "none";
+      }
+    });
 
     this.animate();
   }
@@ -211,7 +222,8 @@ class MainBrain extends AbstractApplication {
     this.orbitControls.update();
     this.orbitControls.autoRotateSpeed = this.gui.controls.rotationSpeed;
 
-    this.deltaTime += this.clock.getDelta();
+    const dt = this.clock.getDelta();
+    this.deltaTime += dt;
 
     this.particlesSystem.update(
       this.deltaTime,
@@ -220,6 +232,7 @@ class MainBrain extends AbstractApplication {
     );
     this.bubblesAnimation.update(this.camera, this.deltaTime);
     this.thinkingAnimation.update(this.camera, this.deltaTime);
+    this.scalpelController.update(dt);
 
     this.stats.update();
     requestAnimationFrame(this.animate.bind(this));

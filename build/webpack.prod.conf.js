@@ -113,7 +113,9 @@ const webpackConfig = merge(baseWebpackConfig, {
       {
         from: path.resolve(__dirname, '../static'),
         to: config.build.assetsSubDirectory,
-        ignore: ['.*']
+        // Only BrainUVs.obj is loaded at runtime; skip the other (large) source models.
+        ignore: ['.*', 'models/*.blend*', 'models/amelia_*', 'models/brain-*', 'models/test.obj',
+          'models/brain_vertex_low.obj', 'models/path/**', 'models/Remeshin.mlp', 'textures/sky copy/**']
       }
     ])
   ]

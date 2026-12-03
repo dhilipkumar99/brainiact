@@ -315,7 +315,6 @@ class ParticleSystem {
                 },
                 onComplete: () => {
                     this.mainBrain.orbitControls.maxDistance = 700;
-                    this.mainBrain.orbitControls.autoRotate = true;
                     this.updateTransitioning(1.5);
                 },
             });

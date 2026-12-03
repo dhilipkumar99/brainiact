@@ -21,12 +21,12 @@ class AbstractApplication {
     this.a_camera.position.z = 1000;
 
     this.a_scene = new THREE.Scene();
-    this.a_scene.background = new THREE.Color("#a7b6d2");
+    this.a_scene.background = new THREE.Color("#0b1220");
 
     this.a_blurScene = new THREE.Scene();
     this.a_bloomScene = new THREE.Scene();
 
-    this.a_scene.fog = new THREE.Fog(0xa7b6d2, 300, 1300);
+    this.a_scene.fog = new THREE.Fog(0x0b1220, 600, 1800);
 
     this.a_renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -119,6 +119,7 @@ class AbstractApplication {
     stats.domElement.style.position = "absolute";
     stats.domElement.style.left = "0px";
     stats.domElement.style.tip = "0px";
+    stats.domElement.style.display = "none"; // dev only: toggle with the ` key
     render.appendChild(stats.domElement);
     return stats;
   }

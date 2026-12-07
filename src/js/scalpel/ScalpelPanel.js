@@ -30,10 +30,6 @@ class ScalpelPanel {
     this.root = el('aside', 'bx-panel');
     this.root.innerHTML = `
       <header class="bx-head">
-        <div>
-          <div class="bx-title">Brainiact</div>
-          <div class="bx-sub">Virtual scalpel · neuroanatomy explorer</div>
-        </div>
         <button class="bx-icon" data-act="collapse" title="Hide panel (P)">⟩</button>
       </header>
       <section class="bx-readout">

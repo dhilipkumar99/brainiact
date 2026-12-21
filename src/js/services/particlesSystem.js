@@ -298,10 +298,15 @@ class ParticleSystem {
         }
     }
 
+    // Set (not increment) progress from the tween's value. Incrementing a fixed
+    // step per tween update made the morph depend on frame rate: on phones and
+    // iPads (30fps, Low Power Mode, slower GPUs) progress never got far enough
+    // and the particles stayed stuck in the starting column.
     updateTransitioning(val) {
-        this.particles.material.uniforms.uProgress.value += 1 / 300;
-        this.particles.customDepthMaterial.uniforms.uProgress.value += 1 / 300;
-        this.particles.customDistanceMaterial.uniforms.uProgress.value += 1 / 300;
+        [this.particles.material, this.particles.customDepthMaterial, this.particles.customDistanceMaterial]
+            .forEach((m) => {
+                if (m && m.uniforms && m.uniforms.uProgress) m.uniforms.uProgress.value = val;
+            });
     }
 
     transform(status) {
